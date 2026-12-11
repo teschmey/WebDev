@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Play a quick game of two-player tic-tac-toe.">
+    <title>Poolside Tic-Tac-Toe</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            color: #16324f;
+            background: #e8f5f7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 18px;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.9), transparent 28rem),
+                linear-gradient(145deg, #e5f6f7, #dcefff 60%, #fff4d6);
+        }
+
+        .game-card {
+            width: min(100%, 520px);
+            margin: 0 auto;
+            padding: clamp(22px, 5vw, 40px);
+            text-align: center;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #b9d5df;
+            border-radius: 20px;
+            box-shadow: 0 18px 50px rgba(22, 50, 79, 0.14);
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #23809a;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: #195b73;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2rem, 8vw, 3rem);
+        }
+
+        .intro {
+            margin: 10px 0 24px;
+            color: #526778;
+        }
+
+        .status {
+            min-height: 1.8em;
+            margin: 0 0 16px;
+            color: #195b73;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .mode-picker {
+            margin: 0 auto 18px;
+            padding: 14px 16px;
+            text-align: left;
+            border: 1px solid #b9d5df;
+            border-radius: 10px;
+        }
+
+        .mode-picker legend {
+            padding: 0 6px;
+            color: #195b73;
+            font-weight: 700;
+        }
+
+        .mode-option {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+
+        .mode-option input {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: #195b73;
+        }
+
+        .board {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: min(100%, 390px);
+            margin: 0 auto 22px;
+        }
+
+        .win-line {
+            position: absolute;
+            z-index: 2;
+            height: 6px;
+            background: #36a5a0;
+            border-radius: 999px;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.75);
+            pointer-events: none;
+            transform-origin: left center;
+        }
+
+        .win-line[hidden] {
+            display: none;
+        }
+
+        .cell {
+            display: grid;
+            aspect-ratio: 1;
+            place-items: center;
+            padding: 0;
+            color: #195b73;
+            background: #f2f8fa;
+            border: 2px solid #b9d5df;
+            border-radius: 14px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(3rem, 15vw, 5rem);
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 140ms ease, transform 140ms ease;
+        }
+
+        .cell:not(:disabled):hover {
+            background: #e4f4f3;
+            transform: translateY(-2px);
+        }
+
+        .cell:focus-visible,
+        .mode-option input:focus-visible,
+        .reset-button:focus-visible,
+        .back-link:focus-visible {
+            outline: 3px solid #e0a33c;
+            outline-offset: 3px;
+        }
+
+        .cell.mark-o {
+            color: #bc718e;
+        }
+
+        .cell.winner {
+            background: #dff3e8;
+            border-color: #36a5a0;
+        }
+
+        .cell:disabled {
+            cursor: default;
+        }
+
+        .reset-button {
+            padding: 11px 20px;
+            color: #ffffff;
+            background: #195b73;
+            border: 0;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .reset-button:hover {
+            background: #123d50;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            color: #195b73;
+            font-weight: 700;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="game-card">
+        <p class="eyebrow">A quick poolside game</p>
+        <h1>Tic-Tac-Toe</h1>
+        <p class="intro">Choose how to play, then get three marks in a row to win!</p>
+        <fieldset class="mode-picker">
+            <legend>Choose a game mode</legend>
+            <label class="mode-option">
+                <input type="radio" name="game-mode" value="human" checked>
+                <span>Two humans</span>
+            </label>
+            <label class="mode-option">
+                <input type="radio" name="game-mode" value="ai">
+                <span>Play against the AI</span>
+            </label>
+        </fieldset>
+        <p class="status" id="game-status" aria-live="polite">X's turn</p>
+
+        <div class="board" role="group" aria-label="Tic-tac-toe board">
+            <button class="cell" type="button" data-cell aria-label="Row 1, column 1, empty"></button>
+            <button class="cell" type="button" data-cell aria-label="Row 1, column 2, empty"></button>
+            <button class="cell" type="button" data-cell aria-label="Row 1, column 3, empty"></button>
+            <button class="cell" type="button" data-cell aria-label="Row 2, column 1, empty"></button>
+            <button class="cell" type="button" data-cell aria-label="Row 2, column 2, empty"></button>
+            <button class="cell" type="button" data-cell aria-label="Row 2, column 3, empty"></button>
+            <button class="cell" type="button" data-cell aria-label="Row 3, column 1, empty"></button>
+            <button class="cell" type="button" data-cell aria-label="Row 3, column 2, empty"></button>
+            <button class="cell" type="button" data-cell aria-label="Row 3, column 3, empty"></button>
+            <span class="win-line" id="win-line" aria-hidden="true" hidden></span>
+        </div>
+
+        <button class="reset-button" id="reset-game" type="button">New game</button>
+        <a class="back-link" href="fromscratch.html">Back to the swimming strokes page</a>
+    </main>
+
+    <script>
+        const cells = Array.from(document.querySelectorAll("[data-cell]"));
+        const status = document.getElementById("game-status");
+        const resetButton = document.getElementById("reset-game");
+        const modeOptions = Array.from(document.querySelectorAll('input[name="game-mode"]'));
+        const board = document.querySelector(".board");
+        const winLine = document.getElementById("win-line");
+        const winningLines = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+        let currentPlayer = "X";
+        let gameOver = false;
+        let aiThinking = false;
+        let aiTimer = null;
+        let winningLineIndexes = null;
+
+        function isAiMode() {
+            return modeOptions.some(function (option) {
+                return option.checked && option.value === "ai";
+            });
+        }
+
+        function getBoardState() {
+            return cells.map(function (cell) {
+                return cell.textContent;
+            });
+        }
+
+        function findWinningLine(player, boardState) {
+            return winningLines.find(function (line) {
+                return line.every(function (index) {
+                    return boardState[index] === player;
+                });
+            });
+        }
+
+        function setCellMark(index, player) {
+            const row = Math.floor(index / 3) + 1;
+            const column = (index % 3) + 1;
+            cells[index].textContent = player;
+            cells[index].setAttribute("aria-label", "Row " + row + ", column " + column + ", " + player);
+            cells[index].classList.toggle("mark-o", player === "O");
+        }
+
+        function drawWinningLine(line) {
+            const boardRect = board.getBoundingClientRect();
+            const firstRect = cells[line[0]].getBoundingClientRect();
+            const lastRect = cells[line[2]].getBoundingClientRect();
+            const startX = firstRect.left + firstRect.width / 2 - boardRect.left;
+            const startY = firstRect.top + firstRect.height / 2 - boardRect.top;
+            const endX = lastRect.left + lastRect.width / 2 - boardRect.left;
+            const endY = lastRect.top + lastRect.height / 2 - boardRect.top;
+            const length = Math.hypot(endX - startX, endY - startY);
+            const angle = Math.atan2(endY - startY, endX - startX) * 180 / Math.PI;
+
+            winLine.style.left = startX + "px";
+            winLine.style.top = startY + "px";
+            winLine.style.width = length + "px";
+            winLine.style.transform = "translateY(-50%) rotate(" + angle + "deg)";
+            winLine.hidden = false;
+        }
+
+        function finishGameIfNeeded(lastPlayer) {
+            const winningLine = findWinningLine(lastPlayer, getBoardState());
+            if (winningLine) {
+                gameOver = true;
+                winningLineIndexes = winningLine;
+                winningLine.forEach(function (index) {
+                    cells[index].classList.add("winner");
+                });
+                cells.forEach(function (button) {
+                    button.disabled = true;
+                });
+                drawWinningLine(winningLine);
+                if (isAiMode()) {
+                    status.textContent = lastPlayer === "X"
+                        ? "You win! Start a new game to play again."
+                        : "The AI wins! Start a new game to play again.";
+                } else {
+                    status.textContent = lastPlayer + " wins! Start a new game to play again.";
+                }
+                return true;
+            }
+
+            if (cells.every(function (button) { return button.textContent !== ""; })) {
+                gameOver = true;
+                status.textContent = "It's a draw! Start a new game to play again.";
+                cells.forEach(function (button) {
+                    button.disabled = true;
+                });
+                return true;
+            }
+
+            return false;
+        }
+
+        function getTerminalScore(boardState, depth) {
+            for (const line of winningLines) {
+                const mark = boardState[line[0]];
+                if (mark && line.every(function (index) { return boardState[index] === mark; })) {
+                    return mark === "O" ? 10 - depth : depth - 10;
+                }
+            }
+
+            if (boardState.every(function (mark) { return mark !== ""; })) {
+                return 0;
+            }
+
+            return null;
+        }
+
+        function minimax(boardState, maximizing, depth) {
+            const terminalScore = getTerminalScore(boardState, depth);
+            if (terminalScore !== null) {
+                return terminalScore;
+            }
+
+            const mark = maximizing ? "O" : "X";
+            let bestScore = maximizing ? -Infinity : Infinity;
+            for (let index = 0; index < boardState.length; index += 1) {
+                if (boardState[index] !== "") {
+                    continue;
+                }
+
+                boardState[index] = mark;
+                const score = minimax(boardState, !maximizing, depth + 1);
+                boardState[index] = "";
+                bestScore = maximizing ? Math.max(bestScore, score) : Math.min(bestScore, score);
+            }
+
+            return bestScore;
+        }
+
+        function findBestAiMove() {
+            const boardState = getBoardState();
+            let bestMove = -1;
+            let bestScore = -Infinity;
+
+            for (let index = 0; index < boardState.length; index += 1) {
+                if (boardState[index] !== "") {
+                    continue;
+                }
+
+                boardState[index] = "O";
+                const score = minimax(boardState, false, 1);
+                boardState[index] = "";
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMove = index;
+                }
+            }
+
+            return bestMove;
+        }
+
+        function playAiTurn() {
+            aiTimer = null;
+            if (gameOver || !isAiMode() || currentPlayer !== "O") {
+                return;
+            }
+
+            const move = findBestAiMove();
+            if (move === -1) {
+                gameOver = true;
+                status.textContent = "It's a draw! Start a new game to play again.";
+                return;
+            }
+
+            setCellMark(move, "O");
+            aiThinking = false;
+            cells.forEach(function (button) {
+                button.disabled = false;
+            });
+
+            if (finishGameIfNeeded("O")) {
+                return;
+            }
+
+            currentPlayer = "X";
+            status.textContent = "Your turn (X)";
+        }
+
+        function playTurn(event) {
+            const index = cells.indexOf(event.currentTarget);
+            if (gameOver || aiThinking || index === -1 || cells[index].textContent !== ""
+                || (isAiMode() && currentPlayer === "O")) {
+                return;
+            }
+
+            setCellMark(index, currentPlayer);
+            if (finishGameIfNeeded(currentPlayer)) {
+                return;
+            }
+
+            if (isAiMode()) {
+                currentPlayer = "O";
+                aiThinking = true;
+                status.textContent = "The AI is thinking…";
+                cells.forEach(function (button) {
+                    button.disabled = true;
+                });
+                aiTimer = window.setTimeout(playAiTurn, 400);
+                return;
+            }
+
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            status.textContent = currentPlayer + "'s turn";
+        }
+
+        function startNewGame() {
+            window.clearTimeout(aiTimer);
+            aiTimer = null;
+            currentPlayer = "X";
+            gameOver = false;
+            aiThinking = false;
+            winningLineIndexes = null;
+            status.textContent = isAiMode() ? "Your turn (X)" : "X's turn";
+            winLine.hidden = true;
+            winLine.removeAttribute("style");
+            cells.forEach(function (cell, index) {
+                const row = Math.floor(index / 3) + 1;
+                const column = (index % 3) + 1;
+                cell.textContent = "";
+                cell.disabled = false;
+                cell.classList.remove("mark-o", "winner");
+                cell.setAttribute("aria-label", "Row " + row + ", column " + column + ", empty");
+            });
+        }
+
+        cells.forEach(function (cell) {
+            cell.addEventListener("click", playTurn);
+        });
+        resetButton.addEventListener("click", startNewGame);
+        modeOptions.forEach(function (option) {
+            option.addEventListener("change", startNewGame);
+        });
+        window.addEventListener("resize", function () {
+            if (gameOver && winningLineIndexes) {
+                drawWinningLine(winningLineIndexes);
+            }
+        });
+    </script>
+</body>
+</html>

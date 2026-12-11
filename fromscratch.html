@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="A beginner-friendly guide to learning freestyle, backstroke, breaststroke, and butterfly." />
+        <title>Learn the Four Swimming Strokes</title>
+        <link rel="stylesheet" href="css/fromscratch.css" />
+    </head>
+    <body id="top">
+        <main class="page-shell">
+            <nav class="top-nav" aria-label="Page navigation">
+                <a href="#overview">Start Here</a>
+                <a href="#strokes">The Four Strokes</a>
+                <a href="#tableau">Compare Speeds</a>
+                <a href="#video">Video Tutorial</a>
+                <a href="webapp.html">Play Tic-Tac-Toe</a>
+                <a class="back-link" href="index.html">Back to Professional Page</a>
+            </nav>
+
+            <header class="hero">
+                <p class="eyebrow">A beginner's guide</p>
+                <h1>Learn the Four Swimming Strokes</h1>
+                <p>Understand how freestyle, backstroke, breaststroke, and butterfly work—and what to focus on as you learn each one.</p>
+            </header>
+
+            <div class="content-grid">
+                <section class="info-card" id="overview">
+                    <h2>Start with the Basics</h2>
+                    <p>
+                        Each stroke combines body position, arm movement, kicking, and breathing
+                        in a different way. Learning those pieces separately can make a new stroke
+                        feel much more manageable.
+                    </p>
+                    <p>
+                        Use the descriptions below as a starting point, then practice with a
+                        qualified instructor in a safe swimming area. The speed comparison and
+                        tutorial are here to help you explore each stroke further.
+                    </p>
+                </section>
+
+                <section class="learning-card" aria-labelledby="learning-goal">
+                    <h2 id="learning-goal">What to Notice</h2>
+                    <ol>
+                        <li>
+                            Learn each stroke's movement.
+                            <ul>
+                                <li>Notice body position and arm movement.</li>
+                                <li>Pay attention to the kick and breathing pattern.</li>
+                            </ul>
+                        </li>
+                        <li>Use the interactive chart to explore swimming data.</li>
+                        <li>Watch a demonstration and look for the practice cues.</li>
+                    </ol>
+                </section>
+
+                <section class="strokes-section" id="strokes">
+                    <div class="section-heading">
+                        <p class="eyebrow">Explore the technique</p>
+                        <h2>The Four Strokes</h2>
+                        <p>Each stroke has its own rhythm. Start by learning the main movement and one simple cue.</p>
+                    </div>
+                    <div class="stroke-grid">
+                        <article class="stroke-card freestyle">
+                            <span class="stroke-number">01</span>
+                            <h3>Freestyle</h3>
+                            <p class="stroke-alias">Also called front crawl</p>
+                            <p>Swim face-down with alternating arm pulls and a continuous flutter kick. Turn your head to the side to breathe while keeping your body long and streamlined.</p>
+                            <p class="practice-cue"><strong>Practice cue:</strong> Exhale into the water, then turn to breathe.</p>
+                        </article>
+                        <article class="stroke-card backstroke">
+                            <span class="stroke-number">02</span>
+                            <h3>Backstroke</h3>
+                            <p class="stroke-alias">A face-up, alternating stroke</p>
+                            <p>Lie on your back and alternate your arms overhead while using a steady flutter kick. A relaxed head and gentle shoulder rotation help keep you balanced.</p>
+                            <p class="practice-cue"><strong>Practice cue:</strong> Keep your hips near the surface and look straight up.</p>
+                        </article>
+                        <article class="stroke-card breaststroke">
+                            <span class="stroke-number">03</span>
+                            <h3>Breaststroke</h3>
+                            <p class="stroke-alias">A coordinated glide</p>
+                            <p>Move both arms together, bring your legs into a frog-like kick, then extend into a short glide. Timing the pull, breath, kick, and glide is key.</p>
+                            <p class="practice-cue"><strong>Practice cue:</strong> Pull, breathe, kick, then glide.</p>
+                        </article>
+                        <article class="stroke-card butterfly">
+                            <span class="stroke-number">04</span>
+                            <h3>Butterfly</h3>
+                            <p class="stroke-alias">A simultaneous, rhythmic stroke</p>
+                            <p>Bring both arms forward together and use a dolphin kick, with both legs moving as one. A flowing body rhythm helps connect the kick, arm pull, and breath.</p>
+                            <p class="practice-cue"><strong>Practice cue:</strong> Keep the movement smooth—avoid forcing your shoulders.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="photo-card" aria-label="Swimming photograph">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2014_Warrior_Games_swimming_140930-F-HF287-134.jpg/1920px-2014_Warrior_Games_swimming_140930-F-HF287-134.jpg"
+                        alt="An Air Force athlete dives into the pool during the 2014 Warrior Games swimming competition"
+                    />
+                    <p class="caption">
+                        Swimming competition at the U.S. Olympic Training Center during the 2014 Warrior Games.
+                        U.S. Air Force photo by Airman 1st Class Scott Jackson, public domain.
+                        <a href="https://commons.wikimedia.org/wiki/File:2014_Warrior_Games_swimming_140930-F-HF287-134.jpg" target="_blank" rel="noopener noreferrer">Photo source</a>.
+                    </p>
+                </section>
+
+                <section class="tableau-card" id="tableau">
+                    <p class="eyebrow">Explore the data</p>
+                    <h2>Olympic 100 m Record Speeds</h2>
+                    <p>
+                        This comparison uses the men's Olympic-record time for each 100 m stroke.
+                        Average speed is calculated as distance divided by record time. The records
+                        come from different Olympic Games, so this compares peak recorded pace,
+                        not all swimmers or a single race. The interactive chart uses local page data,
+                        so it does not depend on an external Tableau workbook or its legacy Excel connection.
+                    </p>
+                    <div class="chart-controls">
+                        <label for="speed-metric">Compare:</label>
+                        <select id="speed-metric">
+                            <option value="speed">Average speed</option>
+                            <option value="time">Record time</option>
+                        </select>
+                    </div>
+                    <div class="speed-chart" id="speed-chart">
+                        <button class="speed-row" type="button" data-speed-row data-stroke="Freestyle" data-time="46.40" data-speed="2.1552" data-holder="Pan Zhanle" data-games="Paris 2024" aria-pressed="false">
+                            <span class="speed-stroke">Freestyle</span>
+                            <span class="speed-track"><span class="speed-fill freestyle-bar" style="width: 100%"></span></span>
+                            <strong class="speed-value">2.16 m/s</strong>
+                        </button>
+                        <button class="speed-row" type="button" data-speed-row data-stroke="Backstroke" data-time="51.85" data-speed="1.9286" data-holder="Ryan Murphy" data-games="Rio 2016" aria-pressed="false">
+                            <span class="speed-stroke">Backstroke</span>
+                            <span class="speed-track"><span class="speed-fill backstroke-bar" style="width: 89.5%"></span></span>
+                            <strong class="speed-value">1.93 m/s</strong>
+                        </button>
+                        <button class="speed-row" type="button" data-speed-row data-stroke="Breaststroke" data-time="57.13" data-speed="1.7504" data-holder="Adam Peaty" data-games="Rio 2016" aria-pressed="false">
+                            <span class="speed-stroke">Breaststroke</span>
+                            <span class="speed-track"><span class="speed-fill breaststroke-bar" style="width: 81.2%"></span></span>
+                            <strong class="speed-value">1.75 m/s</strong>
+                        </button>
+                        <button class="speed-row" type="button" data-speed-row data-stroke="Butterfly" data-time="49.45" data-speed="2.0222" data-holder="Caeleb Dressel" data-games="Tokyo 2020" aria-pressed="false">
+                            <span class="speed-stroke">Butterfly</span>
+                            <span class="speed-track"><span class="speed-fill butterfly-bar" style="width: 93.8%"></span></span>
+                            <strong class="speed-value">2.02 m/s</strong>
+                        </button>
+                    </div>
+                    <p class="chart-detail" id="chart-detail" aria-live="polite">Select a stroke to see its record holder, time, and Games.</p>
+                    <p class="data-download">
+                        <a href="assets/olympic-stroke-speeds.csv" download>Download the speed data for Tableau</a>
+                    </p>
+                    <p class="data-source">
+                        Source: <a href="https://en.wikipedia.org/wiki/List_of_Olympic_records_in_swimming" target="_blank" rel="noopener noreferrer">List of Olympic records in swimming</a>.
+                    </p>
+                </section>
+
+                <section class="media-card" id="video">
+                    <p class="eyebrow">Watch and learn</p>
+                    <h2>Four-Stroke Video Tutorial</h2>
+                    <p>
+                        Watch the tutorial and look for the body position, arm movement,
+                        kick, and breathing pattern described above.
+                    </p>
+                    <div class="media-frame">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/8c_lt66Yvn4"
+                            title="How to Swim All Four Strokes"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+        <script>
+            const metricSelect = document.getElementById("speed-metric");
+            const speedRows = Array.from(document.querySelectorAll("[data-speed-row]"));
+            const chartDetail = document.getElementById("chart-detail");
+
+            function updateSpeedChart() {
+                const metric = metricSelect.value;
+                const values = speedRows.map(function (row) {
+                    return Number(row.dataset[metric]);
+                });
+                const maximum = Math.max.apply(null, values);
+
+                speedRows.forEach(function (row) {
+                    const value = Number(row.dataset[metric]);
+                    const fill = row.querySelector(".speed-fill");
+                    const display = metric === "speed"
+                        ? value.toFixed(2) + " m/s"
+                        : value.toFixed(2) + " seconds";
+
+                    fill.style.width = (value / maximum * 100).toFixed(1) + "%";
+                    row.querySelector(".speed-value").textContent = display;
+                    row.setAttribute(
+                        "aria-label",
+                        row.dataset.stroke + ": " + display + ". Select for record details."
+                    );
+                });
+            }
+
+            speedRows.forEach(function (row) {
+                row.addEventListener("click", function () {
+                    speedRows.forEach(function (item) {
+                        item.setAttribute("aria-pressed", "false");
+                    });
+                    row.setAttribute("aria-pressed", "true");
+                    chartDetail.textContent = row.dataset.stroke + ": "
+                        + row.dataset.holder + " set the " + row.dataset.games
+                        + " Olympic record in " + row.dataset.time
+                        + " seconds, averaging " + Number(row.dataset.speed).toFixed(2)
+                        + " m/s over 100 m.";
+                });
+            });
+
+            metricSelect.addEventListener("change", updateSpeedChart);
+            updateSpeedChart();
+        </script>
+    </body>
+</html>
